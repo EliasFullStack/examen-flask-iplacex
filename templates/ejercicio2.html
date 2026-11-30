@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Ejercicio 2 - Inicio de sesión{% endblock %}
+
+{% block content %}
+    <h1 class="titulo-pagina">Inicio de sesión</h1>
+
+    <form class="formulario shadow-sm" method="POST" action="{{ url_for('ejercicio2') }}">
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Ingresa tu nombre</label>
+            <input type="text" class="form-control" id="nombre" name="nombre"
+                    value="{{ nombre }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="contrasena" class="form-label">Ingresa tu contraseña</label>
+            <input type="password" class="form-control" id="contrasena"
+                    name="contrasena" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary d-block mx-auto">Verificar</button>
+    </form>
+
+    {% if mensaje %}
+        <p class="mensaje">{{ mensaje }}</p>
+    {% endif %}
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+{% endblock %}

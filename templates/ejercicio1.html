@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Ejercicio 1 - Cálculo de compras{% endblock %}
+
+{% block content %}
+    <h1 class="titulo-pagina">Calculo de compras</h1>
+
+    <form class="formulario shadow-sm" method="POST" action="{{ url_for('ejercicio1') }}">
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Ingresa tu nombre</label>
+            <input type="text" class="form-control" id="nombre" name="nombre"
+                    value="{{ nombre }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="edad" class="form-label">Ingresa tu edad</label>
+            <input type="number" class="form-control" id="edad" name="edad"
+                    value="{{ edad }}" min="0" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="cantidad" class="form-label">
+                Ingresa la cantidad de tarros de pintura a comprar
+            </label>
+            <input type="number" class="form-control" id="cantidad" name="cantidad"
+                    value="{{ cantidad }}" min="0" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary d-block mx-auto">Calcular</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if resultado %}
+        <div class="resultado shadow-sm">
+            <p>Nombre del cliente: {{ resultado.nombre }}</p>
+            <p>Total sin descuento: {{ resultado.total_sin_descuento }}</p>
+            <p>El descuento es: {{ resultado.descuento }} ({{ resultado.porcentaje }}%)</p>
+            <p>El total a pagar es de: {{ resultado.total_pagar }}</p>
+        </div>
+    {% endif %}
+{% endblock %}
